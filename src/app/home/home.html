@@ -1,0 +1,75 @@
+<!-- <form #f="ngForm" (ngSubmit)="submit(f)" class="form">
+  <label>
+    <span>Name</span>
+    <input name="name" ngModel required minlength="2" />
+  </label>
+  @if (f.submitted && f.controls['name'].invalid) {
+    <small class="error">Name is required (min 2 chars)</small>
+  }
+
+  <label>
+    <span>Email</span>
+    <input name="email" ngModel email />
+  </label>
+  @if (f.submitted && (f.controls['email'].value.length < 1 || f.controls['email'].invalid)) {
+    <small class="error">Enter a valid email</small>
+  }
+
+  <label>
+    <span>Message</span>
+    <textarea name="message" ngModel required minlength="2" rows="3"></textarea>
+  </label>
+  @if (f.submitted && (f.controls['message'].invalid )) {
+    <small class="error">Message is required</small>
+  }
+
+  <button type="submit" [disabled]="f.invalid">Send</button>
+</form> -->
+<form #f="ngForm" (ngSubmit)="submit(f)" class="form" novalidate>
+  <label>
+    <span>Name</span>
+    <input name="name" ngModel required minlength="2" />
+  </label>
+  @if (f.submitted && f.controls['name'].invalid) {
+    <small class="error">Name is required (min 2 chars)</small>
+  }
+
+  <label>
+    <span>Email</span>
+    <input name="email" ngModel required email />
+  </label>
+  @if (f.submitted && f.controls['email'].invalid) {
+    <small class="error">Enter a valid email</small>
+  }
+
+  <label>
+    <span>Message</span>
+    <textarea name="message" ngModel required minlength="2" rows="3"></textarea>
+  </label>
+  @if (f.submitted && f.controls['message'].invalid) {
+    <small class="error">Message is required</small>
+  }
+
+  <button type="submit" [disabled]="f.invalid">Send</button>
+</form>
+
+@if (submissions.length >= 0) {
+<table border="1" style="margin-top:20px; width:100%; border-collapse: collapse;">
+    <thead>
+        <tr>
+            <th style="padding: 8px;">Name</th>
+            <th style="padding: 8px;">Email</th>
+            <th style="padding: 8px;">Message</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (s of submissions; track $index) {
+        <tr>
+            <td style="padding: 8px;">{{ s.name }}</td>
+            <td style="padding: 8px;">{{ s.email }}</td>
+            <td style="padding: 8px;">{{ s.message }}</td>
+        </tr>
+        }
+    </tbody>
+</table>
+}

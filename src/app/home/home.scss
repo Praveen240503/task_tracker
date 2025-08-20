@@ -1,0 +1,59 @@
+@use 'sass:color';
+
+$form-gap: 12px;
+$brand: #2e7d32;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $form-gap;
+  margin-top: 50px;
+  align-items: center;
+  label {
+    display: flex;
+    flex-direction: column;
+    width: 400px;
+    gap: 6px;
+
+    span {
+      font-size: 14px;
+      color: $brand;
+      font-weight: 600;
+      display: flex;
+      justify-content: center;
+    }
+
+    input,
+    textarea {
+      padding: 8px 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+
+      &:focus {
+        outline: none;
+        border-color: $brand;
+        box-shadow: 0 0 0 3px color.change($brand, $alpha: 0.15);
+        transition: box-shadow 0.2s ease;
+      }
+    }
+  }
+
+  .error {
+    color: #c0392b;
+    font-size: 12px;
+  }
+
+  button {
+    padding: 10px 14px;
+    background: $brand;
+    color: #fff;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+}
